@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать график — Мониторинг терминалов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-title">Мониторинг POS</div>
+                </div>
+                <nav class="nav">
+                    <a href="/dashboard" class="nav-link">Дашборд</a>
+                    <a href="/updates" class="nav-link">Обновления</a>
+                    <a href="/logs" class="nav-link">Журнал событий</a>
+                    <a href="/create-chart" class="nav-link active">Создать график</a>
+                </nav>
+            </div>
+            <a href="/login" class="btn btn-light">Выйти</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h1 class="page-title">Создание графика</h1>
+            </div>
+
+            <div class="card form-card">
+                <form action="/create-chart" method="post">
+                    <div class="form-group">
+                        <label for="title">Название графика</label>
+                        <input type="text" id="title" name="title" placeholder="Например: Ошибки ридера по городам" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chart_type">Тип графика</label>
+                        <select id="chart_type" name="chart_type">
+                            <option value="bar">Столбчатая диаграмма</option>
+                            <option value="barh">Горизонтальная столбчатая диаграмма</option>
+                            <option value="pie">Круговая диаграмма</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="group_col">Группировка (категории)</label>
+                            <select id="group_col" name="group_col">
+                                <option value="city">Город</option>
+                                <option value="vendor">Производитель</option>
+                                <option value="connection_type">Тип связи</option>
+                                <option value="status">Статус терминала</option>
+                                <option value="update_status">Статус обновления</option>
+                                <option value="paper_roll_status">Чековая лента</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="metric_type">Показатель (что считаем)</label>
+                            <select id="metric_type" name="metric_type">
+                                <option value="count">Количество терминалов</option>
+                                <option value="sum_turnover">Дневной оборот (руб.)</option>
+                                <option value="avg_temp">Средняя температура CPU (°C)</option>
+                                <option value="sum_errors">Ошибки ридера</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="x_label">Подпись горизонтальной оси</label>
+                            <input type="text" id="x_label" name="x_label" placeholder="Например: Город">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="y_label">Подпись вертикальной оси</label>
+                            <input type="text" id="y_label" name="y_label" placeholder="Например: Количество">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Добавить на дашборд</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

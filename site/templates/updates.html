@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обновления — Мониторинг терминалов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-title">Мониторинг POS</div>
+                </div>
+                <nav class="nav">
+                    <a href="/dashboard" class="nav-link">Дашборд</a>
+                    <a href="/updates" class="nav-link active">Обновления</a>
+                    <a href="/logs" class="nav-link">Журнал событий</a>
+                    <a href="/create-chart" class="nav-link">Создать график</a>
+                </nav>
+            </div>
+            <a href="/login" class="btn btn-light">Выйти</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h1 class="page-title">Обновления прошивок</h1>
+            </div>
+
+            <form action="/updates" method="get" class="filter-bar">
+                <select name="status">
+                    {status_options}
+                </select>
+                <button type="submit" class="btn">Показать</button>
+            </form>
+
+            <div class="card table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Терминал</th>
+                            <th>Город и адрес</th>
+                            <th>Модель</th>
+                            <th>Текущая</th>
+                            <th>Доступно</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {rows_html}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

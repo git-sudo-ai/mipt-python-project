@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Журнал событий — Мониторинг терминалов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-title">Мониторинг POS</div>
+                </div>
+                <nav class="nav">
+                    <a href="/dashboard" class="nav-link">Дашборд</a>
+                    <a href="/updates" class="nav-link">Обновления</a>
+                    <a href="/logs" class="nav-link active">Журнал событий</a>
+                    <a href="/create-chart" class="nav-link">Создать график</a>
+                </nav>
+            </div>
+            <a href="/login" class="btn btn-light">Выйти</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h1 class="page-title">Журнал событий</h1>
+            </div>
+
+            <form action="/logs" method="get" class="filter-bar">
+                <select name="severity">
+                    {severity_options}
+                </select>
+                <button type="submit" class="btn">Показать</button>
+            </form>
+
+            <div class="card table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Событие</th>
+                            <th>Описание</th>
+                            <th>Уровень</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {rows_html}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

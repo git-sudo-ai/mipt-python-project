@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 terminals_fleet.db
+site/charts.json
 .venv/
 venv/
 .env

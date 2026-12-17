@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дашборд — Мониторинг терминалов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-title">Мониторинг POS</div>
+                </div>
+                <nav class="nav">
+                    <a href="/dashboard" class="nav-link active">Дашборд</a>
+                    <a href="/updates" class="nav-link">Обновления</a>
+                    <a href="/logs" class="nav-link">Журнал событий</a>
+                    <a href="/create-chart" class="nav-link">Создать график</a>
+                </nav>
+            </div>
+            <a href="/login" class="btn btn-light">Выйти</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h1 class="page-title">Панель мониторинга</h1>
+                <a href="/create-chart" class="btn">+ Добавить график</a>
+            </div>
+
+            <section class="stats-grid">
+                <div class="card">
+                    <div class="stat-label">Простаивают</div>
+                    <div class="stat-value stat-alert">{offline_and_error}</div>
+                    <div class="stat-note">
+                        <div>Всего: {total}</div>
+                        <div>В сети: {in_network}</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Требуют обновления</div>
+                    <div class="stat-value">{need_update}</div>
+                    <div class="stat-note">Ошибок прошивки: {failed_updates}</div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Дневной оборот</div>
+                    <div class="stat-value">{total_rub}</div>
+                    <div class="stat-note">Потери: {daily_loss_rub}</div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Курс валют ЦБ РФ</div>
+                    <div class="rates-split">
+                        <div class="rate-col">
+                            <div class="rate-code">1 USD</div>
+                            <div class="rate-num">{usd_rate}</div>
+                        </div>
+                        <div class="rate-col rate-col-right">
+                            <div class="rate-code">1 EUR</div>
+                            <div class="rate-num">{eur_rate}</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                {charts_html}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

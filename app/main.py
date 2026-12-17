@@ -1,7 +1,12 @@
+import os
+import sys
+
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.config import BASE_DIR
 from app.database import get_db, init_db
 from app.models import AuditEvent, Terminal, UpdateTask
 from app.services.monitoring_service import (
@@ -14,6 +19,12 @@ from app.services.monitoring_service import (
 )
 from app.services.update_service import update_single_terminal
 
+SITE_DIR = os.path.join(BASE_DIR, "site")
+if SITE_DIR not in sys.path:
+    sys.path.insert(0, SITE_DIR)
+
+from routes import STATIC_DIR, router as site_router
+
 init_db()
 
 app = FastAPI(
@@ -21,14 +32,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-@app.get("/")
-def root():  # проверка работы сервера
-    return {
-        "service": "Мониторинг терминалов",
-        "status": "running",
-        "docs_url": "/docs",
-    }
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.include_router(site_router)
 
 
 @app.get("/api/dashboard")
