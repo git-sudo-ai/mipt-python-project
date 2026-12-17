@@ -1,1 +1,7 @@
+__pycache__/
+*.py[cod]
 .DS_Store
+terminals_fleet.db
+.venv/
+venv/
+.env
