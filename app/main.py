@@ -9,14 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import BASE_DIR
 from app.database import get_db, init_db
 from app.models import AuditEvent, Terminal, UpdateTask
-from app.services.monitoring_service import (
-    get_city_summary,
-    get_connection_summary,
-    get_network_overview,
-    get_priority_terminals,
-    get_update_status_summary,
-    get_vendor_summary,
-)
+from app.services.monitoring_service import get_network_overview
 from app.services.update_service import update_single_terminal
 
 SITE_DIR = os.path.join(BASE_DIR, "site")
@@ -38,14 +31,7 @@ app.include_router(site_router)
 
 @app.get("/api/dashboard")
 def api_dashboard(db: Session = Depends(get_db)):  # данные для дашборда
-    return {
-        "overview": get_network_overview(db),
-        "update_statuses": get_update_status_summary(db),
-        "cities": get_city_summary(db),
-        "connections": get_connection_summary(db),
-        "vendors": get_vendor_summary(db),
-        "priority_terminals": get_priority_terminals(db, limit=10),
-    }
+    return {"overview": get_network_overview(db)}
 
 
 @app.get("/api/terminals")

@@ -7,9 +7,8 @@ PROJECT_DIR = os.path.dirname(SITE_DIR)
 if PROJECT_DIR not in sys.path:
     sys.path.insert(0, PROJECT_DIR)
 
-from fastapi import APIRouter, Depends, FastAPI, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from app.database import get_db, init_db
@@ -170,45 +169,8 @@ def update_terminal(terminal_id: str, db: Session = Depends(get_db)):
     return RedirectResponse(url="/updates", status_code=303)
 
 
-def _fill_initial_logs(db):  # наполняем журнал реальными событиями из терминалов, если в нём только старт
-    if db.query(AuditEvent).count() > 1:
-        return
-    offline_list = db.query(Terminal).filter(Terminal.status.in_(["OFFLINE", "ERROR"])).limit(5).all()
-    for t in offline_list:
-        db.add(AuditEvent(
-            timestamp=t.last_heartbeat,
-            event_type="Потеря связи",
-            description=f"Терминал {t.terminal_id} ({t.city}, {t.merchant_name}) перешёл в статус {t.status}",
-            severity="ERROR",
-        ))
-    failed_list = db.query(Terminal).filter(Terminal.update_status == "FAILED").limit(4).all()
-    for t in failed_list:
-        db.add(AuditEvent(
-            timestamp=t.last_heartbeat,
-            event_type="Ошибка обновления",
-            description=f"Сбой установки {t.target_firmware} на {t.terminal_id} ({t.connection_type})",
-            severity="WARNING",
-        ))
-    updated_list = (
-        db.query(Terminal)
-        .filter(Terminal.update_status == "UP_TO_DATE", Terminal.last_update_date.isnot(None))
-        .order_by(Terminal.last_update_date.desc())
-        .limit(4)
-        .all()
-    )
-    for t in updated_list:
-        db.add(AuditEvent(
-            timestamp=t.last_update_date,
-            event_type="Обновление ПО",
-            description=f"Терминал {t.terminal_id} обновлён до {t.current_firmware}",
-            severity="INFO",
-        ))
-    db.commit()
-
-
 @router.get("/logs", response_class=HTMLResponse)
 def logs_page(severity: str = "ALL", db: Session = Depends(get_db)):
-    _fill_initial_logs(db)
     levels = [
         ("ALL", "Все события"),
         ("INFO", "Информация"),
@@ -265,8 +227,3 @@ async def create_chart(request: Request):
     }
     add_chart(chart)
     return RedirectResponse(url="/dashboard", status_code=303)
-
-
-app = FastAPI(title="Сайт мониторинга терминалов")
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.include_router(router)
