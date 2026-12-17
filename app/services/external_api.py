@@ -20,15 +20,13 @@ def get_cbr_rates():  # получаем курсы валют с сайта Ц�
             valute = raw.get("Valute", {})
             usd = valute.get("USD", {}).get("Value")
             eur = valute.get("EUR", {}).get("Value")
-            cny = valute.get("CNY", {}).get("Value")
-            if usd and eur and cny:
+            if usd and eur:
                 data = {
                     "source": "ЦБ РФ (cbr-xml-daily.ru)",
                     "date": str(raw.get("Date", ""))[:10],
                     "rates": {
                         "USD": round(usd, 2),
                         "EUR": round(eur, 2),
-                        "CNY": round(cny, 2),
                     },
                 }
                 _cbr_cache["time"] = now
