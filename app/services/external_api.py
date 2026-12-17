@@ -1,42 +1,64 @@
 from datetime import datetime
+
 import requests
+
 from app.config import CBR_API_URL, OPEN_METEO_URL
 
-_cbr_cache = {"time": None, "data": None}
+_cbr_cache = {}
 
-def get_cbr_rates(): # Получаем данные курса валют с сайта ЦБ РФ через запросы
+
+def get_cbr_rates():  # получаем курсы валют с сайта ЦБ РФ
     now = datetime.now()
-    if _cbr_cache["data"] and _cbr_cache["time"]:
-        if (now - _cbr_cache["time"]).total_seconds() < 1800:
-            return _cbr_cache["data"]
+    cached_time = _cbr_cache.get("time")
+    cached_data = _cbr_cache.get("data")
+    if cached_data and cached_time and (now - cached_time).total_seconds() < 1800:
+        return cached_data
     try:
         response = requests.get(CBR_API_URL, timeout=5)
         if response.status_code == 200:
             raw = response.json()
             valute = raw.get("Valute", {})
-            data = {
-                "source": "ЦБ РФ (cbr-xml-daily.ru)",
-                "date": str(raw.get("Date", ""))[:10],
-                "rates": {
-                    "USD": round(valute.get("USD", {}).get("Value", 96.5), 2),
-                    "EUR": round(valute.get("EUR", {}).get("Value", 104.2), 2),
-                    "CNY": round(valute.get("CNY", {}).get("Value", 13.3), 2),
-                },
-            }
-            _cbr_cache["time"] = now
-            _cbr_cache["data"] = data
-            return data
-    except requests.RequestException:
+            usd = valute.get("USD", {}).get("Value")
+            eur = valute.get("EUR", {}).get("Value")
+            cny = valute.get("CNY", {}).get("Value")
+            if usd and eur and cny:
+                data = {
+                    "source": "ЦБ РФ (cbr-xml-daily.ru)",
+                    "date": str(raw.get("Date", ""))[:10],
+                    "rates": {
+                        "USD": round(usd, 2),
+                        "EUR": round(eur, 2),
+                        "CNY": round(cny, 2),
+                    },
+                }
+                _cbr_cache["time"] = now
+                _cbr_cache["data"] = data
+                return data
+    except (requests.RequestException, ValueError):
         pass
+    if cached_data:
+        return cached_data
     return {
-        "source": "резервный кеш ЦБ РФ",
-        "date": now.strftime("%Y-%m-%d"),
-        "rates": {"USD": 96.5, "EUR": 104.2, "CNY": 13.3},
+        "source": "ЦБ РФ недоступен",
+        "date": None,
+        "rates": None,
     }
 
-def convert_turnover(total_rub): # Перевод суточного оборота терминала из рубля в доллары и евро по курсу ЦБ РФ
+
+def convert_turnover(
+    total_rub,
+):  # переводим суточный оборот в доллары и евро по курсу ЦБ РФ
     cbr = get_cbr_rates()
     rates = cbr["rates"]
+    if not rates:
+        return {
+            "RUB": round(total_rub, 2),
+            "USD": None,
+            "EUR": None,
+            "rates": None,
+            "source": cbr["source"],
+            "date": cbr["date"],
+        }
     return {
         "RUB": round(total_rub, 2),
         "USD": round(total_rub / rates["USD"], 2),
@@ -46,7 +68,10 @@ def convert_turnover(total_rub): # Перевод суточного оборо�
         "date": cbr["date"],
     }
 
-def get_city_weather(latitude, longitude): # Смотрим локацию терминала по координатам и получаем температуру на улице через Open Meteo API
+
+def get_city_weather(
+    latitude, longitude
+):  # получаем погоду по координатам терминала через Open-Meteo
     try:
         params = {
             "latitude": round(latitude, 4),
@@ -58,9 +83,9 @@ def get_city_weather(latitude, longitude): # Смотрим локацию те�
             weather = response.json().get("current_weather", {})
             return {
                 "status": "OK",
-                "temperature_c": weather.get("temperature", 15.0),
-                "windspeed": weather.get("windspeed", 4.0),
+                "temperature_c": weather.get("temperature"),
+                "windspeed": weather.get("windspeed"),
             }
-    except requests.RequestException:
+    except (requests.RequestException, ValueError):
         pass
-    return {"status": "Резерв", "temperature_c": 15.0, "windspeed": 4.0}
+    return {"status": "Нет связи", "temperature_c": None, "windspeed": None}
