@@ -1,14 +1,12 @@
 from datetime import datetime
 
 from sqlalchemy import (
-    Boolean,
     Column,
     DateTime,
     Float,
     ForeignKey,
     Integer,
     String,
-    Text,
 )
 from sqlalchemy.orm import DeclarativeBase, relationship
 
@@ -69,28 +67,6 @@ class Terminal(Base):
             "current_firmware": self.current_firmware,
             "target_firmware": self.target_firmware,
             "update_status": self.update_status,
-        }
-
-
-class FirmwarePackage(Base):
-    __tablename__ = "firmware_packages"
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    version = Column(String(64), unique=True, nullable=False)
-    vendor = Column(String(64), nullable=False)
-    filename = Column(String(128), nullable=False)
-    file_size_mb = Column(Float, default=15.0)
-    release_notes = Column(Text, default="")
-    is_critical = Column(Boolean, default=False)
-
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "version": self.version,
-            "vendor": self.vendor,
-            "filename": self.filename,
-            "file_size_mb": self.file_size_mb,
-            "release_notes": self.release_notes,
-            "is_critical": self.is_critical,
         }
 
 
