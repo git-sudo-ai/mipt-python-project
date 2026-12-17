@@ -12,7 +12,7 @@ engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
-def get_db():  # Открываем сессию БД для каждого запроса FastAPI и закрываем после ответа
+def get_db():  # сессия базы для запроса
     db = SessionLocal()
     try:
         yield db
@@ -29,7 +29,7 @@ def _parse_date(value):
         return None
 
 
-def init_db():  # Создаём таблицы и заполняем их из CSV при первом запуске
+def init_db():  # создаем таблицы и грузим данные из csv
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -44,8 +44,6 @@ def init_db():  # Создаём таблицы и заполняем их из 
                     merchant_name=str(row["merchant_name"]).strip(),
                     city=str(row["city"]).strip(),
                     address=str(row["address"]).strip(),
-                    latitude=float(row["latitude"]),
-                    longitude=float(row["longitude"]),
                     connection_type=str(row["connection_type"]).strip(),
                     status=str(row["status"]).strip(),
                     last_heartbeat=_parse_date(row["last_heartbeat"]) or datetime.now(),
@@ -65,7 +63,7 @@ def init_db():  # Создаём таблицы и заполняем их из 
             db.add(
                 AuditEvent(
                     event_type="SYSTEM_START",
-                    description="Сервер мониторинга запущен. Загружены терминалы из CSV.",
+                    description="Сервер запущен, данные загружены из csv",
                     severity="INFO",
                 )
             )

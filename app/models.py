@@ -25,8 +25,6 @@ class Terminal(Base):
     merchant_name = Column(String(128), default="Торговая точка")
     city = Column(String(64), nullable=False)
     address = Column(String(255), default="")
-    latitude = Column(Float, default=55.7558)
-    longitude = Column(Float, default=37.6173)
     connection_type = Column(String(32), default="4G_LTE")
     status = Column(String(32), nullable=False, default="ONLINE")
     last_heartbeat = Column(DateTime, default=datetime.now)
@@ -56,8 +54,6 @@ class Terminal(Base):
             "merchant_name": self.merchant_name,
             "city": self.city,
             "address": self.address,
-            "latitude": self.latitude,
-            "longitude": self.longitude,
             "status": self.status,
             "cpu_temp_c": self.cpu_temp_c,
             "paper_roll_status": self.paper_roll_status,

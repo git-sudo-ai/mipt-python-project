@@ -10,7 +10,7 @@ ___
 - `app/`
   - `services/`
     - `external_api.py` - запросы к внешним API Open Meteo и ЦБ РФ
-  - `__init__.py` - маркер пакета utils
+  - `__init__.py` - маркер пакета utils, чтобы python видел папку как модули
   - `config.py` - настройка путей и url
   - `main.py` - точка входа в программу
 - `data/`

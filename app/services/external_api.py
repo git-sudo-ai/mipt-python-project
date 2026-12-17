@@ -2,7 +2,7 @@ from datetime import datetime
 
 import requests
 
-from app.config import CBR_API_URL, OPEN_METEO_URL
+from app.config import CBR_API_URL
 
 _cbr_cache = {}
 
@@ -65,25 +65,3 @@ def convert_turnover(
         "source": cbr["source"],
         "date": cbr["date"],
     }
-
-
-def get_city_weather(
-    latitude, longitude
-):  # получаем погоду по координатам терминала через Open-Meteo
-    try:
-        params = {
-            "latitude": round(latitude, 4),
-            "longitude": round(longitude, 4),
-            "current_weather": "true",
-        }
-        response = requests.get(OPEN_METEO_URL, params=params, timeout=5)
-        if response.status_code == 200:
-            weather = response.json().get("current_weather", {})
-            return {
-                "status": "OK",
-                "temperature_c": weather.get("temperature"),
-                "windspeed": weather.get("windspeed"),
-            }
-    except (requests.RequestException, ValueError):
-        pass
-    return {"status": "Нет связи", "temperature_c": None, "windspeed": None}

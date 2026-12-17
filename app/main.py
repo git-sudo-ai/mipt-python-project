@@ -4,7 +4,6 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db, init_db
 from app.models import AuditEvent, Terminal, UpdateTask
-from app.services.external_api import get_city_weather
 from app.services.monitoring_service import (
     get_city_summary,
     get_connection_summary,
@@ -85,12 +84,10 @@ def api_terminal_detail(
     terminal = db.query(Terminal).filter(Terminal.terminal_id == terminal_id).first()
     if not terminal:
         raise HTTPException(status_code=404, detail="Терминал не найден")
-    weather = get_city_weather(terminal.latitude, terminal.longitude)
     return {
         "terminal": terminal.to_dict(),
         "is_hot": terminal.is_hot(),
         "needs_update": terminal.needs_update(),
-        "weather": weather,
     }
 
 
