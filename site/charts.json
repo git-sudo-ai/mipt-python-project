@@ -16,12 +16,12 @@
     "y_label": "Количество терминалов, шт."
   },
   {
-    "title": "Средняя температура CPU по статусам",
-    "chart_type": "bar",
+    "title": "Зависимость ошибок считывателя карт от температуры процессора",
+    "chart_type": "cluster",
     "group_col": "status",
-    "metric_type": "avg_temp",
-    "x_label": "Статус терминала",
-    "y_label": "Температура CPU, °C"
+    "metric_type": "sum_errors",
+    "x_label": "Температура CPU, °C",
+    "y_label": "Ошибки ридера, шт."
   },
   {
     "title": "Дневной оборот по городам",

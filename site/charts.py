@@ -92,7 +92,6 @@ def draw_chart(chart, db):  # рисуем график и возвращаем 
         ax.set_ylabel(chart.get("y_label", ""))
         ax.tick_params(axis="x", rotation=15)
         ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.set_title(chart.get("title", "График"), fontsize=12, fontweight="bold")
     plt.tight_layout()
     image = io.BytesIO()
     fig.savefig(image, format="png", dpi=110)
