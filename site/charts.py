@@ -66,6 +66,21 @@ def draw_chart(chart, db):  # рисуем график и возвращаем 
     colors = [palette[i % len(palette)] for i in range(len(labels))]
     if chart_type == "pie":
         ax.pie(values, labels=labels, autopct="%1.1f%%", colors=colors)
+    elif chart_type == "cluster":
+        for i, key in enumerate(labels):
+            items = groups[key]
+            xs = [t.cpu_temp_c for t in items]
+            if metric == "sum_turnover":
+                ys = [t.daily_tx_amount_rub for t in items]
+                default_y = "Дневной оборот, руб."
+            else:
+                ys = [t.reader_errors_count for t in items]
+                default_y = "Ошибки ридера, шт."
+            ax.scatter(xs, ys, label=key, color=colors[i], alpha=0.8)
+        ax.set_xlabel(chart.get("x_label") or "Температура CPU, °C")
+        ax.set_ylabel(chart.get("y_label") or default_y)
+        ax.legend(fontsize=8)
+        ax.grid(True, linestyle="--", alpha=0.4)
     elif chart_type == "barh":
         ax.barh(labels, values, color=colors)
         ax.set_xlabel(chart.get("x_label", ""))
