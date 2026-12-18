@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Терминалы по статусу обновления ПО",
+    "chart_type": "pie",
+    "group_col": "update_status",
+    "metric_type": "count",
+    "x_label": "",
+    "y_label": ""
+  },
+  {
+    "title": "Терминалы по производителям",
+    "chart_type": "bar",
+    "group_col": "vendor",
+    "metric_type": "count",
+    "x_label": "Производитель",
+    "y_label": "Количество терминалов, шт."
+  },
+  {
+    "title": "Средняя температура CPU по статусам",
+    "chart_type": "bar",
+    "group_col": "status",
+    "metric_type": "avg_temp",
+    "x_label": "Статус терминала",
+    "y_label": "Температура CPU, °C"
+  },
+  {
+    "title": "Дневной оборот по городам",
+    "chart_type": "barh",
+    "group_col": "city",
+    "metric_type": "sum_turnover",
+    "x_label": "Дневной оборот, руб.",
+    "y_label": "Город"
+  }
+]
