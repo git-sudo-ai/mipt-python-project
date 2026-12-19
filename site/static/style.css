@@ -244,13 +244,20 @@ select {
     border-radius: 8px;
     font-size: 14px;
     font-weight: 500;
+    line-height: normal;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
+    transition: none;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus,
+.btn:active {
     background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
 }
 
 .btn-full {
@@ -263,8 +270,13 @@ select {
     border: 1px solid #d1d5db;
 }
 
-.btn-light:hover {
+.btn-light:hover,
+.btn-light:focus,
+.btn-light:active {
     background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    box-shadow: none;
 }
 
 .btn-small {
