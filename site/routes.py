@@ -136,11 +136,11 @@ def updates_page(status: str = "ALL", db: Session = Depends(get_db)):
     for t in terminals:
         status_ru = status_names.get(t.update_status, t.update_status)
         if t.update_status == "UP_TO_DATE":
-            badge = f'<span class="badge badge-ok">{status_ru}</span>'
+            badge = f'<span class="badge rounded-pill text-bg-success">{status_ru}</span>'
             action = '<span class="muted">Актуальна</span>'
         else:
-            badge_class = "badge-err" if t.update_status == "FAILED" else "badge-warn"
-            badge = f'<span class="badge {badge_class}">{status_ru}</span>'
+            badge_class = "text-bg-danger" if t.update_status == "FAILED" else "text-bg-warning"
+            badge = f'<span class="badge rounded-pill {badge_class}">{status_ru}</span>'
             action = (
                 f'<form action="/updates/{t.terminal_id}" method="post">'
                 f'  <button type="submit" class="btn btn-small">Отправить обновление</button>'
@@ -186,20 +186,20 @@ def logs_page(severity: str = "ALL", db: Session = Depends(get_db)):
         query = query.filter(AuditEvent.severity == severity)
     events = query.order_by(AuditEvent.timestamp.desc()).limit(50).all()
     severity_ru = {
-        "INFO": ("Информация", "badge-ok"),
-        "WARNING": ("Предупреждение", "badge-warn"),
-        "ERROR": ("Ошибка", "badge-err"),
+        "INFO": ("Информация", "text-bg-success"),
+        "WARNING": ("Предупреждение", "text-bg-warning"),
+        "ERROR": ("Ошибка", "text-bg-danger"),
     }
     rows = []
     for e in events:
-        label, badge_class = severity_ru.get(e.severity, (e.severity, "badge-warn"))
+        label, badge_class = severity_ru.get(e.severity, (e.severity, "text-bg-warning"))
         ts = e.timestamp.strftime("%d.%m.%Y %H:%M:%S")
         rows.append(
             f'<tr>'
             f'  <td class="muted">{ts}</td>'
             f'  <td><strong>{e.event_type}</strong></td>'
             f'  <td>{e.description}</td>'
-            f'  <td><span class="badge {badge_class}">{label}</span></td>'
+            f'  <td><span class="badge rounded-pill {badge_class}">{label}</span></td>'
             f'</tr>'
         )
     page = read_html("logs.html")

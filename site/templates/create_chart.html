@@ -40,7 +40,9 @@
                             <option value="bar">Столбчатая диаграмма</option>
                             <option value="barh">Горизонтальная столбчатая диаграмма</option>
                             <option value="pie">Круговая диаграмма</option>
-                            <option value="cluster">Кластеры (точечная диаграмма)</option>
+                            <option value="cluster">Кластеры</option>
+                            <option value="box">Разброс значений</option>
+                            <option value="hist">Гистограмма распределения</option>
                         </select>
                     </div>
 
@@ -61,8 +63,9 @@
                             <label for="metric_type">Показатель (что считаем)</label>
                             <select id="metric_type" name="metric_type">
                                 <option value="count">Количество терминалов</option>
+                                <option value="need_update">Требуют обновления</option>
                                 <option value="sum_turnover">Дневной оборот (руб.)</option>
-                                <option value="avg_temp">Средняя температура CPU (°C)</option>
+                                <option value="avg_temp">Температура CPU (°C)</option>
                                 <option value="sum_errors">Ошибки ридера</option>
                             </select>
                         </div>
